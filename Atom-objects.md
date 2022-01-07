@@ -1,4 +1,4 @@
-Atom objects contain a number of features uniquely describing an atom and its position in a structure.
+Instances of class Atom contain a number of features uniquely describing an atom and its position in a structure.
 
 ```
 from pikachu.general import read_smiles
