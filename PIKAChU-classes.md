@@ -113,7 +113,7 @@ _**self.print_graph()**: Print the structure graph, showing how atoms connect to
 
 _**self.print_atoms()**: Print all atoms in the structure and their numbers. Atoms are represented as atomType_atomNr._
 
-_**self.print_bonds()**: Print all bonds in the structure and their numbers. Bonds are represented as bondType_bondNr:atom1_atom2. _
+_**self.print_bonds()**: Print all bonds in the structure and their numbers. Bonds are represented as bondType_bondNr:atom1_atom2._
 
 _**self.find_substructures(substructure, check_chiral_centres=True, check_chiral_double_bonds=True)**: Finds all occurrences of a substructure (class Structure) in the current structure object. Returns a list of instances of class Match. Atom matchings and bond matchings (child to parent) can be found under match.atoms and match.bonds. Chirality matching of chiral centres and stereobonds can be independently toggled._
 
