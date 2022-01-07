@@ -43,7 +43,7 @@ When no colours are given, colours are chosen from a default palette, but they c
 There is the option to show the molecule in a pop-up window (visualisation='show', default), or save it as an svg (visualisation='svg') or png (visualisation='png'). In the latter two cases, an output file (out_file) should also be provided.
 
 ```
-from pikachu.general import highlight_subsmiles_single, highlight_subsmiles_all, highlight_subsmiles_multiple
+from pikachu.general import highlight_substructure
 
 ornithine = "O=C[C@@H](N)CCCN"
 alanine = "O=C[C@@H](N)C"
@@ -52,13 +52,13 @@ daptomycin = "CCCCCCCCCC(=O)N[C@@H](CC1=CNC2=CC=CC=C21)C(=O)N[C@H](CC(=O)N)C(=O)
 
 # Highlighting a single occurrence of a single substructure
 
-highlight_subsmiles_single(alanine, daptomycin)
+highlight_substructure(alanine, daptomycin, search_mode='single')
 
 # Highlighting all occurrences of a single substructure
 
-highlight_subsmiles_all(ornithine, daptomycin, visualisation='svg', out_file='ornithine_in_daptomycin.svg')
+highlight_substructure(ornithine, daptomycin, search_mode='all', visualisation='svg', out_file='ornithine_in_daptomycin.svg')
 
-# Highlighting all occurrences of a single substructure
+# Highlighting all occurrences of multiple substructures
 
-highlight_subsmiles_multiple([alanine, ornithine], daptomycin, colours=['blue', 'dark blue'], visualisation='png', out_file='daptomycin_substructures.png')
+highlight_substructure([alanine, ornithine], daptomycin, search_mode='multiple', colour=['blue', 'dark blue'], visualisation='png', out_file='daptomycin_substructures.png')
 ```
