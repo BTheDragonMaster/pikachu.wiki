@@ -209,5 +209,10 @@ Hybridisation: sp2
 
 # class LonePair
 
+# class Match
+
+# class BondDefiner
+
+# class GroupDefiner
 
 
