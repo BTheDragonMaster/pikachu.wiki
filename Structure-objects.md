@@ -1,4 +1,4 @@
-The PIKAChU Structure object contains four primary attributes:
+Instances of class Structure contain four primary attributes:
 
 ```
 from pprint import pprint
