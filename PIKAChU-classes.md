@@ -125,6 +125,8 @@ _**self.remove_atom(atom_to_remove)**: Removes an atom (instance of class Atom) 
 
 _**self.make_bond(atom_1, atom_2, bond_nr)**: Create a bond between atom 1 and atom 2, both instances of class Atom. Also requires bond_nr, an integer, representing the bond number you want to assign to this bond. The next available bond number can be found with self.find_next_bond_nr()._
 
+_**self.break_bond(bond)**: Break the bond represented by the Bond instance passed._
+
 _**self.refresh_structure()**: Reinitiates self.graph, self.bonds, self.atoms, self.bond_lookup, as well as all the bonds and atoms in the structure. Often used to overcome unexpected aliasing problems._
 
 
