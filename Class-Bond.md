@@ -69,7 +69,7 @@ _**self.atom_1**: Atom instance of the first atom participating in the bond._
 
 _**self.atom_2**: Atom instance of the second atom participating in the bond._
 
-_**self.neighbours**: list of both Bond instances participating in the bond._
+_**self.neighbours**: list of both Atom instances participating in the bond._
 
 _**self.chiral**: bool, True if bond is a chiral bond in the structure._
 
