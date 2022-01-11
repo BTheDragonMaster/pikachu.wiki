@@ -281,7 +281,7 @@ _**self.orbital_type_to_orbital_number**: dictionary of {orbital_type: orbital_n
 
 _**self.metal_to_charge**: dictionary of {element: [charge, ->], ->}, with element string (always a metal such as 'Fe') and charge int. This is for a future implementation of automated structure correction. Often, ionic bonds are defined as covalent bonds in SMILES. Currently, PIKAChU does not accept such SMILES, resulting in errors on a lot of erroneous SMILES that attempt to show the coordination of a molecule with metal ions._
 
-
+_**self.element_to_electronegativity**: dictionary of {element: electronegativity, ->}, with element string and electronegativity float. This property is particularly useful for building your own reactions._
 
 
 ## class AtomDrawProperties
