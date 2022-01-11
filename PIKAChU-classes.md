@@ -251,9 +251,38 @@ _**self.get_non_hydrogen_bonds()**: returns a list of all bonds that connect the
 
 ## class AtomProperties
 
+The class AtomProperties contains raw data on different atom types, such as molecular weight, valence, atomic number, radius, electron shell number, and other information that can usually be found in or inferred from the periodic table. This class is automatically instantiated upon import pikachu, and can be accessed by running the following code:
+
+```
+from pikachu.chem.atom_properties import ATOM_PROPERTIES
+```
+
 ### Attributes
 
-### Methods
+_**self.element_to_valences**: dictionary of {element: [valence, ->], ->}, with element string (e.g.: 'C', 'Cl') and valence an integer representing a possible valence for that atom. Currently, not all atoms occur in this dictionary._
+
+_**self.element_to_atomic_nr**: dictionary of {element: atomic_nr, ->, with element string and atomic_nr an integer._
+
+_**self.element_to_amu**: dictionary of {element: atomic_weight, ->}, with element string and atomic_weight float._
+
+_**self.element_to_radius**: dictionary of {element: covalent_radius, ->}, with element string and covalent radius float measured in angstrom._
+
+_**self.element_to_valence_electrons**: dictionary of {element: valence_electrons, ->}, with element string and valence electrons int. Currently, not all atoms occur in this dictionary._
+
+_**self.element_to_shell_nr**: dictionary of {element: shell_nr, ->}, with element string and shell_nr int, representing the number of electron shells that atom has around its nucleus._
+
+_**self.shell_to_electron_nr**: dictionary of {shell_nr: electron_nr, ->}, with shell_nr (int) the level of the shell around the atom, and electron_nr (int) the number of electrons that shell can hold._
+
+_**self.shell_to_orbitals**: dictionary of {shell_nr: [orbital_name, ->], ->}, with shell_nr (int) the level of the shell around the atom, and orbital_name the name of an orbital occurring in that shell, e.g. '2s' for shell_nr 2._
+
+_**self.orbital_order**: list of [orbital_name, ->], with orbital_name string (e.g. 2s), the order in which orbitals are filled with electrons. This is not always intuitive. For instance, 4s orbitals, if present, are filled before 3d orbitals._
+
+_**self.orbital_type_to_orbital_number**: dictionary of {orbital_type: orbital_number, ->}, with orbital_type string (e.g. s) and orbital_number the number of these orbitals that are present per shell in which they occur. For instance, there are 3 p-orbitals in each shell that has p-orbitals._
+
+_**self.metal_to_charge**: dictionary of {element: [charge, ->], ->}, with element string (always a metal such as 'Fe') and charge int. This is for a future implementation of automated structure correction. Often, ionic bonds are defined as covalent bonds in SMILES. Currently, PIKAChU does not accept such SMILES, resulting in errors on a lot of erroneous SMILES that attempt to show the coordination of a molecule with metal ions._
+
+
+
 
 ## class AtomDrawProperties
 
