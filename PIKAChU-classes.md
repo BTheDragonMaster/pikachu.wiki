@@ -253,7 +253,7 @@ _**self.get_non_hydrogen_bonds()**: returns a list of all bonds that connect the
 
 _**self.get_neighbour(atom_type)**: returns the first Atom instance of type atom_type (str) that it finds in the list of neighbours._
 
-_**self.has_neighbour(atom_type)**: returns bool, True if the atom is neighboured by an atom of type atom_type (str), False if not.
+_**self.has_neighbour(atom_type)**: returns bool, True if the atom is neighboured by an atom of type atom_type (str), False if not._
 
 ## class AtomProperties
 
