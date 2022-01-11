@@ -14,6 +14,49 @@ In the case of the BondDefiner, two integers are passed, indicating two atoms ad
 peptide_bond = BondDefiner('peptide bond', 'C(=O)NC', 0, 2)
 ```
 
+Sometimes, it may be desirable to define a bond adjacent to a hydrogen atom. This is possible, either by making the hydrogen explicit in the SMILES string, or by making use of the way in which PIKAChU numbers hydrogen atoms: hydrogens are added in the order of the atoms they are attached to:
+
+```
+n_h_bond = BondDefiner("n_h_bond", "[H]NCC(=O)", 0, 1)
+print(n_h_bond.atom_1)
+print(n_h_bond.atom_2)
+----------------------
+H_0
+N_1
+```
+
+```
+n_h_bond = BondDefiner("n_h_bond", "NCC(=O)", 0, 4)
+print(n_h_bond.atom_1)
+print(n_h_bond.atom_2)
+----------------------
+N_0
+H_4
+
+```
+
+```
+from pikachu.general import read_smiles
+structure = read_smiles("NCC(=O)O")
+structure.print_graph()
+-----------------------
+{C_2: [C_1, O_3, O_4],
+ O_3: [C_2],
+ O_4: [C_2, H_9],
+ H_5: [N_0],
+ H_6: [N_0],
+ H_7: [C_1],
+ H_8: [C_1],
+ H_9: [O_4],
+ C_1: [N_0, C_2, H_7, H_8],
+ N_0: [C_1, H_5, H_6]}
+
+```
+
+Notice how the index '5', the first index not occurring in the SMILES string, is assigned the a hydrogen that is attached to the nitrogen atom.
+
+
+
 In contrast, GroupDefiner only takes a single integer, pointing at a single atom. For instance, if we were interested in methylating the nitrogen of the peptide backbone, we could define the nitrogen in peptide backbones but not in for instance lysines and ornithines as follows:
 
 ```
