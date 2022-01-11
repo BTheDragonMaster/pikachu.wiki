@@ -186,6 +186,48 @@ Hybridisation: sp2
 
 ### Attributes
 
+_**self.nr**: integer, a number uniquely identifying the atom. As this number is used for internal hashing, no two atom instances within a single structure should have the same nr attribute._
+
+_**self.type**: string, the type of atom according to the abbreviations of the periodic table._
+
+_**self.chiral**: 'clockwise', 'counterclockwise', or None. The direction should be read as follows: looking at the current atom from the first atom in self.neighbours, which are ordered by their nr attribute, the remaining atoms are positioned clockwise or counterclockwise in a plane behind the atom. For instance, if self.neighbours is a list of [C\_0, C\_1, H\_5, O\_6], and the direction is 'clockwise', then atoms C\_1, H\_5 and O\_6 should be drawn in clockwise orientation when looking at the atom from C\_0._
+
+_**self.charge**: integer, with positive integers a positive charge and negative integer a negative charge._
+
+_**self.aromatic**: bool, True if the atom is part of an aromatic system, False if it is not._
+
+_**self.lone_pairs**: a list of instances of LonePair, representing the lone pairs of electrons surrounding the atom._
+
+_**self.valence_shell**: an instance of class Shell representing the outermost electron shell of an atom. The Shell instance contains information on orbitals and the electrons contained in them. The valence shell can be printed with the method 'print_shell()':_
+
+```
+atom = structure.atoms[4]
+atom.valence_shell.print_shell()
+--------------------------------
+2sp21
+[C_4_2sp21_-0.5, C_6_2sp23_0.5]
+2p1
+[C_4_2p1_0.5*]
+2sp22
+[C_4_2sp22_-0.5, O_5_2sp34_0.5]
+2sp23
+[C_4_2sp23_0.5, C_3_2sp22_-0.5]
+```
+
+_**self.neighbours**: a list of atom instances, representing the atom's neighbours in order of their nr attribute._
+
+_**self.draw**: an instance of AtomDrawProperties, containing information important for visualising the atom in a drawing. Changing the colour of an atom is easily done by accessing this attribute:_
+
+```
+atom.draw.colour = 'red'
+```
+
+_Or, using hex codes:_
+
+```
+atom.draw.colour = '#ffce30'
+```
+
 ### Methods
 
 
