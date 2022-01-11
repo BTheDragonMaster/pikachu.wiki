@@ -230,7 +230,7 @@ _Or, using hex codes:_
 atom.draw.colour = '#ffce30'
 ```
 
-[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/red_atom.png|alt="yellow_atom"]]
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/yellow_atom.png|alt="yellow_atom"]]
 
 ### Methods
 
