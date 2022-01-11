@@ -34,7 +34,6 @@ print(n_h_bond.atom_2)
 ----------------------
 N_0
 H_4
-
 ```
 
 ```
@@ -51,7 +50,6 @@ structure.print_graph()
  H_6: [C_1],
  H_7: [C_1],
  H_8: [C_2]}
-
 ```
 
 Notice how the index '4', the first index not occurring in the SMILES string, is assigned the a hydrogen that is attached to the nitrogen atom which has index 0.
@@ -69,7 +67,6 @@ Here, too, hydrogen atoms can be selected as group of interest if desired.
 ```
 peptide_nh = GroupDefiner('peptide NH', 'NCC(=O)', 4)
 peptide_nh = GroupDefiner('peptide NH', '[H]NCC(=O)', 0)
-
 ```
 
 Next, occurrences of these bond and atom neighbourhoods can be easily detected in structures using the find_bonds and find_atoms functions respectively:
@@ -85,12 +82,10 @@ print(peptide_bonds)
 --------------------
 [single_10:C_9_N_11, single_27:C_24_N_26, single_36:C_33_N_35, single_45:C_42_N_44, single_56:N_54_C_55, single_61:N_59_C_60, single_66:N_64_C_65, single_70:N_68_C_69, single_75:N_73_C_74, single_80:N_78_C_79, single_85:N_83_C_84, single_90:N_88_C_89, single_94:N_92_C_93]
 
-
 peptide_ns = find_atoms(peptide_n, daptomycin_structure)
 print(peptide_ns)
 -----------------
 [N_11, N_26, N_35, N_44, N_54, N_59, N_64, N_68, N_73, N_78, N_83, N_88, N_92]
-
 ```
 
 Next, the resulting atoms and bonds can be used in reaction pathways, where bonds are broken or created, and atoms added or removed. PIKAChU hosts a range of methods for this in the Structure class, including add_atom, make_bond, break_bond and remove_atom. These functions automatically update electron positions in valence shells. For more complicated reactions, such as the reduction of a double bond to a single bond, more fine-tuned control is needed. An example of such a reaction can be found in example_reactions/ketoreductase.py.
@@ -102,7 +97,7 @@ python ketoreductase.py
 
 ## In-built reactions: hydrolysis and condensation
 
-PIKAChU already boasts two in-built reactions: hydrolysis and condensation. These functions take Structure and Bond objects as input
+PIKAChU already boasts two in-built reactions: [hydrolysis and condensation](https://github.com/BTheDragonMaster/pikachu/blob/main/pikachu/reactions/basic_reactions.py). These functions take Structure and Bond objects as input, and return the reaction products as Structure objects.
 
 ```
 from pikachu.reactions.basic_reactions import hydrolysis
@@ -121,13 +116,29 @@ peptide_bonds = find_bonds(peptide_bond, structure)
 structures = hydrolysis(structure, peptide_bonds[0])
 for structure in structures:
     draw_structure(structure)
-
-
 ```
 [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/hydrolysis_example_2.png|alt="hydrolysis_2"]]     [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/hydrolysis_example_3.png|alt="hydrolysis_3"]]
 
 ```
 from pikachu.reactions.basic_reactions import condensation
+from pikachu.general import read_smiles, draw_structure
+from pikachu.reactions.functional_groups import BondDefiner, find_bonds
 
+glycine = "NCC(=O)O"
+alanine = "NC(C)C(=O)O"
+
+c_oh_bond = BondDefiner("c_oh_bond", "C(=O)O", 0, 2)
+n_h_bond = BondDefiner("n_h_bond", "NCC(=O)", 0, 4)
+
+structure_1 = read_smiles(glycine)
+structure_2 = read_smiles(alanine)
+
+c_oh_glycine = find_bonds(c_oh_bond, structure_1)[0]
+n_h_alanine = find_bonds(n_h_bond, structure_2)[0]
+
+product, water = condensation(structure_1, structure_2, c_oh_glycine, n_h_alanine)
+
+draw_structure(product)
 
 ```
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/condensation_example.png|alt="condensation"]]
