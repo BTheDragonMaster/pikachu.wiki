@@ -196,7 +196,10 @@ _**self.charge**: integer, with positive integers a positive charge and negative
 
 _**self.aromatic**: bool, True if the atom is part of an aromatic system, False if it is not._
 
+_**self.hybridisation**: string representing the hybridisation state of an atom, .e.g. 'sp3', 'sp2', 's', 'sp3d'. Hybridisation state is calculated from the steric number when a structure is instantiated, and can be recalculated using self.reset_hybridisation()._
+
 _**self.lone_pairs**: a list of instances of LonePair, representing the lone pairs of electrons surrounding the atom._
+
 
 _**self.valence_shell**: an instance of class Shell representing the outermost electron shell of an atom. The Shell instance contains information on orbitals and the electrons contained in them. The valence shell can be printed with the method 'print_shell()':_
 
@@ -213,6 +216,8 @@ atom.valence_shell.print_shell()
 2sp23
 [C_4_2sp23_0.5, C_3_2sp22_-0.5]
 ```
+
+_**self.bonds**: a list of bond instances, representing the bonds neighbouring the atom._
 
 _**self.neighbours**: a list of atom instances, representing the atom's neighbours in order of their nr attribute._
 
@@ -234,6 +239,15 @@ atom.draw.colour = '#ffce30'
 
 ### Methods
 
+_**self.in_ring(structure)**: returns a bool, True if the atom is in a ring, False if it is not. Requires the Structure instance of the parent structure as input._
+
+#### Methods useful for _in silico_ reactions
+
+_**self.get_bonds()**: returns a shallow copy of the bonds. Useful to iterate over if you want to break all bonds attached to an atom._
+
+_**self.get_non_hydrogen_neighbours()**: returns a list of all atom neighbours that are not hydrogens. Useful if you are only interested in heavy atoms._
+
+_**self.get_non_hydrogen_bonds()**: returns a list of all bonds that connect the current atom to non-hydrogen neighbouring atoms._
 
 ## class AtomProperties
 
