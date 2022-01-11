@@ -1,8 +1,8 @@
 In order to make PIKAChU as easy to use as possible, we prepared a number of functions in pikachu.general. You can read through these at your own leisure in the [GitHub repository](https://github.com/BTheDragonMaster/pikachu/blob/main/pikachu/general.py), or follow the tutorials below.
 
-# *Processing SMILES strings*
+# Processing SMILES strings
 
-# **Reading SMILES strings**
+## Reading SMILES strings
 
 The easiest way to read in SMILES strings is through the read_smiles function in pikachu.general:
 
@@ -15,7 +15,7 @@ structure = read_smiles(smiles)
 
 This yields an instance of class Structure, which can be used for visualisation, substructure searches, and performing chemical reactions.
 
-# **Drawing SMILES strings**
+## Drawing SMILES strings
 
 Alternatively, if you simply want to visualise your SMILES and do not need to process its structure beforehand, it is possible to directly draw a structure from SMILES. This will make a matplotlib window pop-up, displaying a drawing of your structure.
 
@@ -41,12 +41,12 @@ These functions save the .svg or .png image to the working directory.
 
 [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.svg|alt="benzene_svg"]]    [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.png|alt="benzene_png"]]
 
-# *Visualisation*
+# Visualisation
 
 
-# **Visualising substructures**
+## Visualising substructures
 
-# **Visualising substructures from SMILES**
+## Visualising substructures from SMILES
 
 If you want to visualise substructures in superstructures using SMILES strings, there are three options:
 
