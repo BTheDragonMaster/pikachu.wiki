@@ -127,6 +127,8 @@ _**self.make_bond(atom_1, atom_2, bond_nr)**: Create a bond between atom 1 and a
 
 _**self.break_bond(bond)**: Break the bond represented by the Bond instance passed._
 
+_**self.get_atom(atom)**: Retrieve the atom that has the same number of the Atom instance passed. Extremely useful when building reactions: if atoms move to different structures, this is the way to keep track of them._
+
 _**self.refresh_structure()**: Reinitiates self.graph, self.bonds, self.atoms, self.bond_lookup, as well as all the bonds and atoms in the structure. Often used to overcome unexpected aliasing problems._
 
 
@@ -248,6 +250,10 @@ _**self.get_bonds()**: returns a shallow copy of the bonds. Useful to iterate ov
 _**self.get_non_hydrogen_neighbours()**: returns a list of all atom neighbours that are not hydrogens. Useful if you are only interested in heavy atoms._
 
 _**self.get_non_hydrogen_bonds()**: returns a list of all bonds that connect the current atom to non-hydrogen neighbouring atoms._
+
+_**self.get_neighbour(atom_type)**: returns the first Atom instance of type atom_type (str) that it finds in the list of neighbours._
+
+_**self.has_neighbour(atom_type)**: returns bool, True if the atom is neighboured by an atom of type atom_type (str), False if not.
 
 ## class AtomProperties
 
