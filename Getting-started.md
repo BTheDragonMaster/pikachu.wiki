@@ -1,7 +1,10 @@
-*Reading SMILES strings*
+In order to make PIKAChU as easy to use as possible, we prepared a number of functions in pikachu.general. You can read through these at your own leisure in the [GitHub repository](https://github.com/BTheDragonMaster/pikachu/blob/main/pikachu/general.py), or follow the tutorials below.
+
+*Processing SMILES strings*
+
+**Reading SMILES strings**
 
 The easiest way to read in SMILES strings is through the read_smiles function in pikachu.general:
-
 
 ```
 from pikachu.general import read_smiles
@@ -10,11 +13,37 @@ smiles = 'c1ccccc1'
 structure = read_smiles(smiles)
 ```
 
-This yields a Structure object, which can be used for visualisation, substructure searches, and performing chemical reactions.
+This yields an instance of class Structure, which can be used for visualisation, substructure searches, and performing chemical reactions.
 
-Alternatively, SMILES strings can be directly visualised or used for substructure searches. These functions can also be found in pikachu.general.
+**Drawing SMILES strings**
 
-**Visualising molecules from SMILES**
+Alternatively, if you simply want to visualise your SMILES and do not need to process its structure beforehand, it is possible to directly draw a structure from SMILES. This will make a matplotlib window pop-up, displaying a drawing of your structure.
+
+```
+from pikachu.general import draw_smiles
+
+smiles = 'c1ccccc1'
+draw_smiles(smiles)
+```
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene_window.png|alt="benzene_popup"]]
+
+There are also functions that let you directly save the output image to a .svg or .png:
+
+```
+from pikachu.general import svg_from_smiles, png_from_smiles
+
+smiles = 'c1ccccc1'
+svg_from_smiles(smiles, 'benzene.svg')
+png_from_smiles(smiles, 'benzene.png')
+```
+
+These functions save the .svg or .png image to the working directory.
+
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.svg|alt="benzene_svg"]][[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.png|alt="benzene_png"]]
+*Visualisation*
+
+
+**Visualising substructures**
 
 To directly visualise a molecule from a SMILES string, three functions from pikachu.general can be used: draw_smiles, svg_from_smiles and png_from_smiles. draw_smiles displays the molecule in a pop-up window, while svg_from_smiles and png_from_smiles save the molecular drawing to a .svg or a .png file respectively.
 
