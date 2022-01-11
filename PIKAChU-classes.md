@@ -222,11 +222,15 @@ _**self.draw**: an instance of AtomDrawProperties, containing information import
 atom.draw.colour = 'red'
 ```
 
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/red_atom.png|alt="red_atom"]]
+
 _Or, using hex codes:_
 
 ```
 atom.draw.colour = '#ffce30'
 ```
+
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/red_atom.png|alt="yellow_atom"]]
 
 ### Methods
 
