@@ -37,23 +37,22 @@ H_4
 
 ```
 from pikachu.general import read_smiles
-structure = read_smiles("NCC(=O)O")
+structure = read_smiles("NCC(=O)")
 structure.print_graph()
 -----------------------
-{C_2: [C_1, O_3, O_4],
+{N_0: [C_1, H_4, H_5],
+ C_1: [N_0, C_2, H_6, H_7],
+ C_2: [C_1, O_3, H_8],
  O_3: [C_2],
- O_4: [C_2, H_9],
+ H_4: [N_0],
  H_5: [N_0],
- H_6: [N_0],
+ H_6: [C_1],
  H_7: [C_1],
- H_8: [C_1],
- H_9: [O_4],
- C_1: [N_0, C_2, H_7, H_8],
- N_0: [C_1, H_5, H_6]}
+ H_8: [C_2]}
 
 ```
 
-Notice how the index '5', the first index not occurring in the SMILES string, is assigned the a hydrogen that is attached to the nitrogen atom.
+Notice how the index '4', the first index not occurring in the SMILES string, is assigned the a hydrogen that is attached to the nitrogen atom which has index 0.
 
 
 
