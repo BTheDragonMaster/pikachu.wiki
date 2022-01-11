@@ -40,6 +40,7 @@ png_from_smiles(smiles, 'benzene.png')
 These functions save the .svg or .png image to the working directory.
 
 [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.svg|alt="benzene_svg"]]    [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/benzene.png|alt="benzene_png"]]
+
 *Visualisation*
 
 
