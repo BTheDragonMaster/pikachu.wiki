@@ -1,5 +1,7 @@
 The first step to building reactions in PIKAChU is to find the atoms or bonds that should be targeted. PIKAChU has two classes and two functions devoted to this: BondDefiner and GroupDefiner, and find_bonds and find_atoms.
 
+## BondDefiner
+
 ```
 from pikachu.reactions.functional_groups import BondDefiner, GroupDefiner, find_bonds, find_atoms
 ```
@@ -54,15 +56,23 @@ structure.print_graph()
 
 Notice how the index '4', the first index not occurring in the SMILES string, is assigned the a hydrogen that is attached to the nitrogen atom which has index 0.
 
+## GroupDefiner
 
-
-In contrast, GroupDefiner only takes a single integer, pointing at a single atom. For instance, if we were interested in methylating the nitrogen of the peptide backbone, we could define the nitrogen in peptide backbones but not in for instance lysines and ornithines as follows:
+In contrast, GroupDefiner only takes a single integer, pointing at a single atom. For instance, if we were interested in methylating the nitrogen of the peptide backbone, we could define the nitrogen in peptide backbones but not in the side chains of lysines and ornithines as follows:
 
 ```
 peptide_n = GroupDefiner('peptide N', 'NCC(=O)', 0)
 ```
 
-Next, occurrences of these bond and atom neighbourhoods can be easily detected using the find_bonds and find_atoms functions respectively:
+Here, too, hydrogen atoms can be selected as group of interest if desired.
+
+```
+peptide_nh = GroupDefiner('peptide NH', 'NCC(=O)', 4)
+peptide_nh = GroupDefiner('peptide NH', '[H]NCC(=O)', 0)
+
+```
+
+Next, occurrences of these bond and atom neighbourhoods can be easily detected in structures using the find_bonds and find_atoms functions respectively:
 
 ```
 from pikachu.general import read_smiles
@@ -88,4 +98,36 @@ Next, the resulting atoms and bonds can be used in reaction pathways, where bond
 ```
 cd example_reactions
 python ketoreductase.py
+```
+
+## In-built reactions: hydrolysis and condensation
+
+PIKAChU already boasts two in-built reactions: hydrolysis and condensation. These functions take Structure and Bond objects as input
+
+```
+from pikachu.reactions.basic_reactions import hydrolysis
+from pikachu.general import read_smiles, draw_structure
+from pikachu.reactions.functional_groups import BondDefiner, find_bonds
+
+smiles = "NCC(=O)NCC(=O)O"
+structure = read_smiles(smiles)
+
+draw_structure(structure)
+```
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/hydrolysis_example_1.png|alt="hydrolysis_1"]]
+```
+peptide_bond = BondDefiner("peptide bond", "C(=O)N", 0, 2)
+peptide_bonds = find_bonds(peptide_bond, structure)
+structures = hydrolysis(structure, peptide_bonds[0])
+for structure in structures:
+    draw_structure(structure)
+
+
+```
+[[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/hydrolysis_example_2.png|alt="hydrolysis_2"]]     [[https://github.com/BTheDragonMaster/pikachu/blob/main/example_images/hydrolysis_example_3.png|alt="hydrolysis_3"]]
+
+```
+from pikachu.reactions.basic_reactions import condensation
+
+
 ```
